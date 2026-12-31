@@ -1,6 +1,6 @@
 import Foundation
 
-/// What the find bar's scope segments and the pane headers call each side.
+/// What the find bar's scope segments call each side.
 struct FindSideLabel: Equatable {
     enum Icon: Hashable {
         case branch
@@ -41,10 +41,4 @@ struct FindSideLabels: Equatable {
             return FindSideLabels(old: old, new: FindSideLabel(title: "Working Tree", icon: .workingTree))
         }
     }
-}
-
-/// The pane headers shown while find is open: both labels and the side being searched.
-struct PaneFindScope: Equatable {
-    let labels: FindSideLabels
-    let searchedSide: DocumentSide
 }

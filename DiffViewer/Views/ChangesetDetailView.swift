@@ -14,13 +14,14 @@ struct ChangesetDetailView: View {
     var body: some View {
         let loader = windowState.diffLoader
         VStack(spacing: 0) {
+            // Above the header, so the file name stays next to the diff it names.
+            if windowState.find.isPresented, windowState.isFindAvailable {
+                FindBarView(find: windowState.find)
+                Divider()
+            }
             // A repository with nothing to show has nothing for a header to name.
             if showsHeader(loader: loader) {
                 header(loader: loader)
-                Divider()
-            }
-            if windowState.find.isPresented, windowState.isFindAvailable {
-                FindBarView(find: windowState.find)
                 Divider()
             }
             content(loader: loader)

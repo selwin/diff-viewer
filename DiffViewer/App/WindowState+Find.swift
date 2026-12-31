@@ -39,12 +39,6 @@ extension WindowState {
 
     var findSideLabels: FindSideLabels { FindSideLabels.make(scope: scope, headState: headState) }
 
-    /// Nil while the bar is closed, so the panes drop their headers and dimming.
-    var paneFindScope: PaneFindScope? {
-        guard find.isPresented, isFindAvailable else { return nil }
-        return PaneFindScope(labels: findSideLabels, searchedSide: find.side)
-    }
-
     /// Drops deferred reports from a container on its way out, which still describe the
     /// previous content.
     func reportDisplayed(_ displayed: DisplayedDocument) {

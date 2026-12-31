@@ -16,7 +16,6 @@ struct SideBySideView: NSViewRepresentable {
     /// Kept in the hierarchy but out of sight, so a caller can layer another view over it.
     var isHidden = false
     var onTopVisibleSectionChange: ((VisibleSectionReference?) -> Void)?
-    var findScope: PaneFindScope?
     var findPresentation: FindPresentation?
     var findReveal: FindReveal?
     var paneFocusRequest: PaneFocusRequest?
@@ -70,10 +69,6 @@ struct SideBySideView: NSViewRepresentable {
     /// Shared by both paths so they cannot drift. Runs after the content is installed;
     /// the presentation goes first so a reveal lands on the projection it selects in.
     private func applyFindInputs(to view: SideBySideContainerView, coordinator: Coordinator) {
-        if coordinator.lastFindScope != findScope {
-            coordinator.lastFindScope = findScope
-            view.setFindScope(findScope)
-        }
         if coordinator.lastFindPresentation != findPresentation {
             coordinator.lastFindPresentation = findPresentation
             view.setFindPresentation(findPresentation)
@@ -103,7 +98,6 @@ struct SideBySideView: NSViewRepresentable {
     final class Coordinator {
         var documentID: UUID?
         var scrollTargetID: UUID?
-        var lastFindScope: PaneFindScope?
         var lastFindPresentation: FindPresentation?
         var findRevealID: UUID?
         var lastPaneFocusRequest: PaneFocusRequest?
