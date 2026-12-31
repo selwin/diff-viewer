@@ -10,13 +10,7 @@ final class SideBySideContainerView: NSView {
     private let leftScroll = NSScrollView()
     private let rightScroll = NSScrollView()
     private let connector = MoveConnectorView(frame: .zero)
-    /// The line between the find headers; the connector separates the panes below them.
-    private let divider = NSView()
-    private let leftHeader = PaneHeaderView(frame: .zero)
-    private let rightHeader = PaneHeaderView(frame: .zero)
     private var isSyncing = false
-    /// Non-nil while find is open: the panes wear headers and the unsearched one is dimmed.
-    private var findScope: PaneFindScope?
 
     private var document: DiffDocument?
     /// The installed changeset, nil when a single file is installed. Its identity is what
@@ -110,14 +104,7 @@ final class SideBySideContainerView: NSView {
         connector.onJumpToDocumentRow = { [weak self] row in self?.scroll(toRow: row) }
         connector.lineNumberOfMoveEnd = { [weak self] move, side in self?.lineNumber(ofMoveEnd: move, side: side) }
         addSubview(connector)
-        divider.wantsLayer = true
-        divider.layer?.backgroundColor = DiffTheme.divider.cgColor
-        addSubview(divider)
         addSubview(overview)
-        for header in [leftHeader, rightHeader] {
-            header.isHidden = true
-            addSubview(header)
-        }
         overview.onSelectRow = { [weak self] row in self?.scroll(toRow: row) }
 
         // Selector-based observers are removed automatically when the view is deallocated.
@@ -158,7 +145,6 @@ final class SideBySideContainerView: NSView {
 
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
-        divider.layer?.backgroundColor = DiffTheme.divider.cgColor
         connector.needsDisplay = true
     }
 
@@ -284,22 +270,6 @@ final class SideBySideContainerView: NSView {
         collapseUnchanged = collapse
         guard changeset == nil else { return }
         refold(anchor: anchor)
-    }
-
-    /// Showing or hiding Find headers preserves the top visible row.
-    func setFindScope(_ scope: PaneFindScope?) {
-        guard scope != findScope else { return }
-        findScope = scope
-        leftHeader.isHidden = scope == nil
-        rightHeader.isHidden = scope == nil
-        if let scope {
-            leftHeader.configure(label: scope.labels.old, isSearched: scope.searchedSide == .old)
-            rightHeader.configure(label: scope.labels.new, isSearched: scope.searchedSide == .new)
-        }
-        needsLayout = true
-        // The clips change height, so the viewport the overview and find read changes too.
-        layoutSubtreeIfNeeded()
-        updateOverviewViewport()
     }
 
     /// Hides the panes without tearing them down, so folds, scroll position and selection
@@ -495,11 +465,7 @@ final class SideBySideContainerView: NSView {
     override func layout() {
         super.layout()
         let frames = SideBySideLayout(
-            bounds: bounds, overviewWidth: ChangeOverviewView.width, connectorWidth: MoveConnectorView.width,
-            headerHeight: findScope == nil ? 0 : PaneHeaderView.height)
-        leftHeader.frame = frames.leftHeader
-        rightHeader.frame = frames.rightHeader
-        divider.frame = frames.headerSeparator
+            bounds: bounds, overviewWidth: ChangeOverviewView.width, connectorWidth: MoveConnectorView.width)
         leftScroll.frame = frames.leftScroll
         connector.frame = frames.connector
         rightScroll.frame = frames.rightScroll

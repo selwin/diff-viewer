@@ -146,14 +146,14 @@ extension FindSideLabel.Icon {
     @MainActor private static let commitImage = Self.commit.makeTemplateImage()
     @MainActor private static let workingTreeImage = Self.workingTree.makeTemplateImage()
 
-    /// Working Tree has no toolbar glyph, so it takes a system folder.
+    /// Working Tree takes the pencil its row in the commit picker wears.
     private func makeTemplateImage() -> NSImage? {
         let image: NSImage?
         switch self {
         case .branch: image = NSImage(resource: .gitBranch).copy() as? NSImage
         case .commit: image = NSImage(resource: .gitCommit).copy() as? NSImage
         case .workingTree:
-            return NSImage(systemSymbolName: "folder", accessibilityDescription: nil)?
+            return NSImage(systemSymbolName: "square.and.pencil", accessibilityDescription: nil)?
                 .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 10, weight: .regular))
         }
         image?.size = NSSize(width: 12, height: 12)

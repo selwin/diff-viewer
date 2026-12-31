@@ -12,12 +12,13 @@ struct DiffDetailView: View {
     var body: some View {
         let loader = windowState.diffLoader
         VStack(spacing: 0) {
-            header(loader: loader)
-            Divider()
+            // Above the header, so the file name stays next to the diff it names.
             if windowState.find.isPresented, windowState.isFindAvailable {
                 FindBarView(find: windowState.find)
                 Divider()
             }
+            header(loader: loader)
+            Divider()
             content(loader: loader)
         }
         // The parent keys this view by file id, so the override resets with the selection.

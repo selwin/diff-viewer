@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The strip under the header while find is open: query, side, status, and steps.
+/// The strip above the file header while find is open: query, side, status, and steps.
 struct FindBarView: View {
     @Environment(WindowState.self) private var windowState
     @Bindable var find: FindState

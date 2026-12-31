@@ -20,7 +20,6 @@ struct DiffPanes: View {
             foldOptions: preferences.foldOptions,
             isHidden: isHidden,
             onTopVisibleSectionChange: onTopVisibleSectionChange,
-            findScope: windowState.paneFindScope,
             findPresentation: windowState.find.presentation,
             findReveal: windowState.find.activeReveal,
             paneFocusRequest: windowState.find.paneFocusRequest,
